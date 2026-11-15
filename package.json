@@ -1,0 +1,12 @@
+{
+  "name": "the-moral-courtroom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive data essay on crowdsourced ethics in r/AmItheAsshole.",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "playwright test",
+    "check": "node --check app.js && python3 scripts/validate_data.py"
+  },
+  "devDependencies": {"@playwright/test": "^1.56.1"}
+}
