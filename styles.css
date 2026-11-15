@@ -7,3 +7,28 @@
 /* Reading sizes stay generous while docket labels remain deliberately compact. */
 .hero-copy>p{font-size:15px}.section-heading>p{font-size:14px}.case-body{font-size:14px}.story-step>p{font-size:14px}.annotation p{font-size:11px}.case-file .small-link{font-size:11px}.vote-button span{font-size:9px}.scale-note{font-size:12px}.verdict-result{font-size:12px}.explore-intro p{font-size:12px}.closing-bottom p{font-size:14px}.site-header nav{font-size:12px}#method-content p,#method-content li{font-size:14px}.section-heading>p{max-width:290px}.chart-note{font-size:10px}
 @media(max-width:760px){.hero-copy>p{font-size:14px}.section-heading>p{font-size:13px;max-width:none}.case-body{font-size:13px}.story-step>p{font-size:13px}.closing-bottom p{font-size:13px}.chart-note{font-size:9px}.explore-intro p{font-size:12px}.explore-footer p{font-size:10px}.hero-copy h1{font-size:clamp(61px,13.1vw,90px)}}
+
+/* Keep the evidence canvas fixed in size while complete charts crossfade. */
+#story-chart{position:relative;aspect-ratio:680 / 420;isolation:isolate}
+#story-chart>svg{position:absolute;inset:0;width:100%;height:100%;will-change:opacity,transform}
+#story-chart>svg[aria-hidden="true"]{pointer-events:none}
+.story-step .chapter-number{transition:color .5s ease,transform .5s ease;transform-origin:left center}
+.story-step.is-active .chapter-number{color:var(--orange);transform:translateX(4px)}
+#story-chart-title{min-height:1.4em}
+#story-chart-note{min-height:3.4em}
+@media(prefers-reduced-motion:no-preference){
+  .hero-copy>.tiny-label,.hero-copy>h1,.hero-copy>p,.hero-copy>.primary-link,.hero-footnote{
+    animation:courtroom-arrive .9s cubic-bezier(.22,1,.36,1) both;
+  }
+  .hero-copy>h1{animation-delay:.08s}.hero-copy>p{animation-delay:.16s}
+  .hero-copy>.primary-link{animation-delay:.23s}.hero-footnote{animation-delay:.3s}
+  .hero-art{animation:courtroom-arrive 1.2s .15s cubic-bezier(.22,1,.36,1) both}
+  .verdict-result:not([hidden]){animation:courtroom-arrive .55s cubic-bezier(.22,1,.36,1) both}
+}
+@keyframes courtroom-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){#story-chart-title{min-height:2.8em}#story-chart-note{min-height:5.1em}}
+
+/* Give the last chapter its own reading interval before the sticky canvas exits.
+   This space belongs to the story column, so it extends the chart's sticky
+   containing block on both the desktop grid and the mobile flex layout. */
+.story-steps{padding-bottom:100vh;padding-bottom:100svh}

@@ -3,7 +3,7 @@
 **The Anatomy of Everyday Guilt** — an interactive visual essay about crowdsourced ethics in r/AmItheAsshole.
 
 CSE 478 · Fall 2026  
-Krutarth Thakkar · Parker Conley · Parth Thombre · Aditya Byereddy
+ Parth Thombre · Krutarth Thakkar · Aditya Byereddy · Parker Conley
 
 ## Run locally
 

@@ -16,9 +16,10 @@ test('jury, linked evidence, accessible tables, exports, and sources work',async
  await page.locator('#skip-case').click();
  await expect(page.locator('#verdict-result')).toBeVisible();
  for(let i=0;i<3;i++){
-  await page.locator('.story-step').nth(i).scrollIntoViewIfNeeded();
+  await page.locator('.story-step').nth(i).evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
   await expect(page.locator('#story-page')).toHaveText(`0${i+1} / 03`);
-  await expect(page.locator('#story-chart svg')).toBeVisible();
+  await expect(page.locator('#story-chart svg:not([aria-hidden])')).toBeVisible();
+  await expect(page.locator('#story-chart')).not.toHaveAttribute('data-transitioning','true');
   await page.locator('.sticky-chart').screenshot({path:`tmp/${testInfo.project.name}-story-${i}.png`});
  }
  await page.locator('#explore').scrollIntoViewIfNeeded();
