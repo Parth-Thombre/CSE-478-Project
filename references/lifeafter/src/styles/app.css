@@ -1,0 +1,648 @@
+@import "variables.css";
+@import "normalize.css";
+@import "font.css";
+@import "reset.css";
+@import "ui.css";
+/* optional for bits UI components */
+
+/* colors defined in variables.css */
+:root {
+	/* font */
+	--font-sans: "Atlas Grotesk", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+	--font-serif: "Iowan Old Style", "Tiempos Text",  Times New Roman, Times, serif;
+	--font-mono: Menlo, Consolas, Monaco, monospace;
+
+	/* z-index */
+	--z-bottom: -1;
+	--z-base: 1;
+	--z-top: 10;
+	--z-overlay: 100;
+	--z-modal: 1000;
+
+	/* presets (used in reset.css) */
+	--font-body: var(--font-sans);
+	--font-form: var(--font-sans);
+
+	--radius-xs: 0.125rem;
+	--radius-sm: 0.25rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 1rem;
+
+	--color-bg: var(--color-white);
+	--color-fg: var(--color-gray-900);
+	--color-fg-light: var(--color-gray-500);
+	--color-primary: var(--color-black);
+	--color-link: var(--color-black);
+	--color-link-hover: var(--color-black);
+	--color-focus: var(--color-gray-500);
+	--color-mark: var(--color-yellow);
+	--color-selection: var(--color-gray-300);
+	--color-border: var(--color-gray-300);
+	--color-button-fg-primary: var(--color-white);
+	--color-button-bg-primary: var(--color-gray-900);
+	--color-button-fg-secondary: var(--color-white);
+	--color-button-bg-secondary: var(--color-gray-500);
+	--color-input-bg: var(--color-gray-50);
+	--color-input-fg: var(--color-gray-900);
+	--color-placeholder: var(--color-gray-500);
+	--color-light-purple: #cba0c0;
+	--color-no-belief: #e60b9a;
+	--color-unsure: #a12cb5;
+	--color-belief: #db852f;
+	--bg-color: #110818;
+	/* ?screenrecord raises this on the root; every scaled size reads it */
+	--text-scale: 1;
+	/* "1" second duration */
+	--1s: 1ms;
+}
+
+/* dark theme */
+/* @media screen and (prefers-color-scheme:dark) {
+	:root {
+		
+	}
+} */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+	:root {
+		--1s: 1s;
+	}
+}
+
+h1 {
+	font-size: var(--48px, 48px);
+}
+
+h2 {
+	font-size: var(--36px, 36px);
+}
+
+h3 {
+	font-size: var(--28px, 28px);
+}
+
+h4 {
+	font-size: var(--24px, 24px);
+}
+
+h5 {
+	font-size: var(--22px, 22px);
+}
+
+h6 {
+	font-size: var(--20px, 20px);
+}
+
+svg {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+/* the room's own background from the first paint, so nothing (body,
+   overscroll, load screen) flashes a different colour before it mounts */
+body {
+	background-color: var(--bg-color);
+}
+main, .loading-screen {
+	background: var(--bg-color) !important;
+}
+/* trying the whole room in sans (was mono); the overhead person panels
+   draw their own canvas font and are deliberately left alone */
+.lifedeath-room {
+	font-family: var(--font-sans);
+}
+
+/* every button reads as pressable: a hard pink shadow, no blur, that
+   collapses on press so the button sinks into place */
+.lifedeath-room button,
+.shelf .wave-toggle {
+	/* near-black violet, kin to the sconces' pale purple */
+	background-color: #1a0c2b;
+	box-shadow: 2px 2px 0 #cfa4ff;
+}
+.lifedeath-room button:active,
+.shelf .wave-toggle:active {
+	box-shadow: none;
+	transform: translate(2px, 2px);
+}
+/* keyboard focus: a bright ring, so enter's target is unmistakable */
+.lifedeath-room button:focus-visible,
+.shelf button:focus-visible,
+.lifedeath-room .minimap-canvas:focus-visible {
+	outline: 2px solid #fff;
+	outline-offset: 2px;
+}
+
+/* nothing here is selectable: a drag is the camera */
+.lifedeath-room,
+.lifedeath-room *,
+.shelf,
+.shelf * {
+	-webkit-user-select: none;
+	user-select: none;
+	/* stops the long-press callout on ios */
+	-webkit-touch-callout: none;
+}
+
+.story-overlay {
+	font-family: var(--font-sans);
+	font-weight: 100;
+	position: absolute;
+	bottom: 10px;
+	left: 50%;
+	max-width: 95%;
+	width: 600px;
+	transform: translateX(-50%);
+	z-index: 10;
+	text-align: left;
+	/* pointer-events: none; */
+	color: #fff;
+	/* the extra bottom pad keeps the last line off the viewport edge */
+	padding: 5px 5px 30px;
+}
+
+/* narrower, to leave the minimap's corner clear */
+@media (max-width: 800px) {
+	.story-overlay {
+		box-sizing: border-box;
+		width: calc(100% - 131px);
+		max-width: calc(100% - 131px);
+		left: 5px;
+		bottom: 0px;
+		/* sits on the edge here, so it carries the whole gap itself */
+		padding-bottom: 34px;
+		transform: translateX(0%);
+	}
+	.story-overlay.no_map {
+		max-width: 95%;
+		width: 600px;
+		left: 50%;
+		transform: translateX(-50%);
+	}
+}
+
+/* a filament going out along the box's bottom edge */
+@keyframes story-flash {
+	0% {
+		text-shadow:
+			0 0 4px rgba(255, 236, 200, 0.95),
+			0 0 14px rgba(255, 198, 120, 0.85),
+			0 0 30px rgba(255, 170, 80, 0.6);
+	}
+	14% {
+		text-shadow:
+			1px 1px 0 rgba(60, 30, 10, 0.9),
+			-1px 1px 0 rgba(60, 30, 10, 0.9),
+			0 0 10px rgba(255, 180, 90, 0.5),
+			0 0 22px rgba(255, 150, 60, 0.3);
+	}
+	45% {
+		text-shadow:
+			1px 1px 0 rgba(20, 10, 4, 0.95),
+			-1px 1px 0 rgba(20, 10, 4, 0.95),
+			1px -1px 0 rgba(20, 10, 4, 0.95),
+			-1px -1px 0 rgba(20, 10, 4, 0.95),
+			0 0 8px rgba(255, 150, 60, 0.16),
+			0 0 18px rgba(0, 0, 0, 0.6);
+	}
+	100% {
+		text-shadow:
+			1px 1px 0 rgba(0, 0, 0, 0.95),
+			-1px 1px 0 rgba(0, 0, 0, 0.95),
+			1px -1px 0 rgba(0, 0, 0, 0.95),
+			-1px -1px 0 rgba(0, 0, 0, 0.95),
+			0 0 6px rgba(0, 0, 0, 0.95),
+			0 0 16px rgba(0, 0, 0, 0.8);
+	}
+}
+.story-overlay p {
+	margin: 0 0 8px;
+	/* steps down on narrow screens, where vertical space is short */
+	font-size: calc(18px * var(--text-scale, 1));
+	line-height: 1.7em;
+	background: transparent;
+	/* a black outline on the words themselves, so they hold up over the
+	   room without a box behind them. the tight offsets draw the outline,
+	   the blurred pair pushes the scene back from it */
+	text-shadow:
+		1px 1px 0 rgba(0, 0, 0, 0.95),
+		-1px 1px 0 rgba(0, 0, 0, 0.95),
+		1px -1px 0 rgba(0, 0, 0, 0.95),
+		-1px -1px 0 rgba(0, 0, 0, 0.95),
+		0 0 6px rgba(0, 0, 0, 0.95),
+		0 0 16px rgba(0, 0, 0, 0.8);
+	/* new text arrives lit, then cools into that outline */
+	position: relative;
+	animation: story-flash 420ms linear;
+	padding: 3px;
+	margin-block-start: 1.2em;
+	margin-block-end: 1.2em;
+	margin-inline-start: 0px;
+	margin-inline-end: 0px;
+}
+@media (max-width: 1800px) {
+	.story-overlay p {
+		font-size: calc(17.5px * var(--text-scale, 1));
+	}
+}
+@media (max-width: 1200px) {
+	.story-overlay p {
+		font-size: calc(17px * var(--text-scale, 1));
+	}
+}
+@media (max-width: 800px) {
+	.story-overlay p {
+		font-size: calc(16.5px * var(--text-scale, 1));
+	}
+}
+@media (max-width: 600px) {
+	.story-overlay p {
+		font-size: calc(13px * var(--text-scale, 1));
+	}
+}
+/* the audio row carries no icon, so it skips the shared left pull */
+.story-overlay p .hints.audio {
+	margin-left: 0;
+	padding-top: 0;
+}
+
+/* inline audio and explore toggles, placed by {{audio}} and {{explore}} */
+.story-overlay p .story-audio {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	vertical-align: baseline;
+	margin: 0 0.15em;
+	padding: 0.3em 0.55em 0.35em;
+	font-family: inherit;
+	font-size: 1.25em;
+	color: #cfa4ff;
+	background: #1a0c2b;
+	border: 1px solid rgba(207, 164, 255, 0.55);
+	border-radius: 0;
+	cursor: pointer;
+	transition:
+		color 150ms ease-out,
+		border-color 150ms ease-out;
+}
+.story-overlay p .story-audio:hover {
+	color: #fff;
+	border-color: #fff;
+}
+/* sized in em, so the icon tracks the label. the bare `svg` reset would
+   otherwise stretch it to the full column */
+.story-overlay p .story-audio svg {
+	width: 1em;
+	height: 1em;
+	fill: currentColor;
+	display: block;
+}
+.story-overlay p .story-audio svg .wave {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.7;
+	stroke-linecap: round;
+}
+/* the dancing bars on the label's right */
+.story-overlay p .story-audio .eq {
+	display: inline-flex;
+	align-items: flex-end;
+	gap: 0.12em;
+	height: 0.8em;
+}
+.story-overlay p .story-audio .eq i {
+	width: 0.14em;
+	height: 0.25em;
+	background: currentColor;
+	animation: story-eq-dance 1.1s ease-in-out infinite;
+}
+.story-overlay p .story-audio .eq i:nth-child(1) {
+	animation-delay: -0.15s;
+}
+.story-overlay p .story-audio .eq i:nth-child(2) {
+	animation-delay: -0.6s;
+}
+.story-overlay p .story-audio .eq i:nth-child(3) {
+	animation-delay: -0.35s;
+}
+.story-overlay p .story-audio .eq i:nth-child(4) {
+	animation-delay: -0.85s;
+}
+@keyframes story-eq-dance {
+	0%,
+	100% {
+		height: 0.22em;
+	}
+	50% {
+		height: 0.8em;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.story-overlay p .story-audio .eq i {
+		animation: none;
+		height: 0.5em;
+	}
+}
+
+/* while the analyser feeds --eq1..4, every eq's bars ride the real
+   audio instead of the scripted dance (the room carries .eq-live) */
+.lifedeath-room.eq-live .eq i {
+	animation: none !important;
+	height: 100% !important;
+	transform-origin: bottom;
+}
+.lifedeath-room.eq-live .eq i:nth-child(1) {
+	transform: scaleY(var(--eq1, 0.3));
+}
+.lifedeath-room.eq-live .eq i:nth-child(2) {
+	transform: scaleY(var(--eq2, 0.3));
+}
+.lifedeath-room.eq-live .eq i:nth-child(3) {
+	transform: scaleY(var(--eq3, 0.3));
+}
+.lifedeath-room.eq-live .eq i:nth-child(4) {
+	transform: scaleY(var(--eq4, 0.3));
+}
+/* off state: the label softly bounces, asking for the click */
+.story-overlay p .story-audio .story-audio-label {
+	display: inline-block;
+}
+.story-overlay p .story-audio--nudge .story-audio-label {
+	animation: story-audio-nudge 1.2s ease-in-out infinite;
+}
+/* under the pointer it rests, so hover's own white can show */
+.story-overlay p .story-audio--nudge:hover .story-audio-label {
+	animation: none;
+}
+@keyframes story-audio-nudge {
+	0%,
+	40%,
+	100% {
+		transform: translateY(0);
+	}
+	11% {
+		transform: translateY(-7px);
+	}
+	26% {
+		transform: translateY(3px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.story-overlay p .story-audio--nudge .story-audio-label {
+		animation: none;
+	}
+}
+
+.story-overlay p a {
+	color: #fff;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-decoration-color: rgba(255, 255, 255, 0.6);
+	text-underline-offset: 3px;
+}
+.story-overlay p a:hover {
+	color: #fff;
+	text-decoration-color: #fff;
+}
+
+/* the hint rows: centered, floating 30% up from the bottom of the
+   screen, the icon stacked on its own line above the direction */
+.story-overlay p .hints {
+    position: absolute;
+    /* the usual height, but never closer than 16px above the story text */
+    bottom: max(calc(18vh - 10px), calc(100% + 16px));
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    width: max-content;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    font-style: italic;
+	font-size: calc(14px * var(--text-scale, 1));
+	text-transform: uppercase;
+	padding: 10px 0;
+}
+/* single-icon hints drop the inline spacing once stacked */
+.story-overlay p .hints.click::before,
+.story-overlay p .hints.scroll::before {
+    margin-right: 0;
+    margin-bottom: 0;
+}
+/* a paired audio row sits a step below the primary hint */
+.story-overlay p .hints.audio {
+    bottom: max(calc(18vh - 64px), calc(100% + 12px));
+}
+
+
+
+/* shared icon box: masked white glyphs, the touch-first defaults */
+.story-overlay p .hints.click::before,
+.story-overlay p .hints.scroll::before,
+.story-overlay p .hints.pan::before,
+.story-overlay p .hints.pan::after {
+    content: "";
+    display: inline-block;
+    width: 2em;
+    height: 2em;
+    margin-bottom: -7px;
+    background-color: #fff;
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+/* click: the hand cursor, whose url is set inline so it can carry the base path */
+.story-overlay p .hints.click::before {
+    order: -2;
+    -webkit-mask-image: var(--click-cursor-url);
+    mask-image: var(--click-cursor-url);
+}
+/* the spacebar keycap only exists on keyboard devices (below) */
+.story-overlay p .hints.click::after {
+    display: none;
+}
+
+/* walk: an up arrow that bobs; bare on touch, a keycap on desktop */
+.story-overlay p .hints.scroll::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z'/%3E%3C/svg%3E");
+    animation: scrollSubtle 1.5s ease-in-out infinite;
+}
+
+/* rotate: the two arrows sit side by side over the label */
+.story-overlay p .hints.pan::before {
+    order: -2;
+    position: relative;
+    /* em-based, so the pair stays glued at every hint font size */
+    left: calc(-1em - 4px);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E");
+}
+.story-overlay p .hints.pan::after {
+    order: -1;
+    position: relative;
+    left: calc(1em + 4px);
+    /* pulled up level with its partner: its 2em height, minus its -7px
+       bottom margin, plus the 10px flex gap */
+    margin-top: calc(-2em - 3px);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z'/%3E%3C/svg%3E");
+}
+
+/* keyboard devices (a fine, hovering pointer): the hints wear keycaps */
+@media (hover: hover) and (pointer: fine) {
+    .story-overlay p .hints.scroll::before,
+    .story-overlay p .hints.pan::before,
+    .story-overlay p .hints.pan::after {
+        background-color: transparent;
+        -webkit-mask-image: none;
+        mask-image: none;
+        background-size: 65% 65%;
+        background-position: center;
+        background-repeat: no-repeat;
+        box-sizing: border-box;
+        border: 1.5px solid #fff;
+        box-shadow: 2px 2px 0 #fff;
+    }
+    .story-overlay p .hints.scroll::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z'/%3E%3C/svg%3E");
+    }
+    /* the two arrow keys take turns being pressed — left, right */
+    .story-overlay p .hints.pan::before {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z'/%3E%3C/svg%3E");
+        animation: hint-keypress 1.6s ease-in-out infinite;
+    }
+    .story-overlay p .hints.pan::after {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8-8-8z'/%3E%3C/svg%3E");
+        animation: hint-keypress 1.6s ease-in-out infinite;
+        animation-delay: 0.8s;
+    }
+    /* a real key press takes over: the idle act yields... */
+    .story-overlay.key-left-down p .hints.pan::before,
+    .story-overlay.key-left-down p .hints.pan::after,
+    .story-overlay.key-right-down p .hints.pan::before,
+    .story-overlay.key-right-down p .hints.pan::after,
+    .story-overlay.key-walk-down p .hints.scroll::before {
+        animation: none;
+        transform: none;
+        box-shadow: 2px 2px 0 #fff;
+    }
+    /* ...and the held key's cap goes down */
+    .story-overlay.key-left-down p .hints.pan::before,
+    .story-overlay.key-right-down p .hints.pan::after,
+    .story-overlay.key-walk-down p .hints.scroll::before {
+        transform: translate(2px, 2px);
+        box-shadow: none;
+    }
+    /* only the minimap hint gains its spacebar, beside the hand */
+    .story-overlay p .hints.click.minimap::before {
+        position: relative;
+        left: -43px;
+    }
+    .story-overlay p .hints.click.minimap::after {
+        content: "SPACE";
+        order: -1;
+        display: inline-block;
+        box-sizing: border-box;
+        position: relative;
+        left: calc(1em + 4px);
+        /* pulled up beside the hand, sitting just under its top edge */
+        margin-top: calc(-2em - 1px);
+        width: 78px;
+        line-height: 1;
+        padding: 4px 0;
+        text-align: center;
+        border: 1.5px solid #fff;
+        box-shadow: 2px 2px 0 #fff;
+        color: #fff;
+        font-size: calc(9px * var(--text-scale, 1));
+        font-style: normal;
+        letter-spacing: 0.16em;
+        filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.9));
+    }
+}
+
+/* hint icon animations */
+
+/* bobs up and down */
+@keyframes scrollSubtle {
+    0%, 100% {
+        transform: translateY(-2px);
+    }
+    50% {
+        transform: translateY(2px);
+    }
+}
+
+/* a keycap press: the shadow collapses and the key sinks into it */
+@keyframes hint-keypress {
+    0%, 30%, 100% {
+        transform: none;
+        box-shadow: 2px 2px 0 #fff;
+    }
+    10%, 20% {
+        transform: translate(2px, 2px);
+        box-shadow: none;
+    }
+}
+/* narration: while a recording is running the words ahead of the voice sit
+   back, so the line fills in as it is read. the whole word fades, outline
+   and all, rather than only its text colour */
+.story-overlay.narrating p .nw {
+	opacity: 0.55;
+}
+/* a word the voice has reached stays up, so the line fills in as it is read
+   and stands whole by the last word */
+.story-overlay.narrating p .nw.is-said {
+	opacity: 1;
+}
+.story-overlay p .nw {
+	transition:
+		opacity 90ms linear,
+		color 90ms linear;
+}
+/* the lit word is carried by its colour alone — no glow behind it, so the
+   paragraph's own black outline comes through untouched. scoped to
+   .narrating, so once the recording ends the line is plain white again */
+.story-overlay.narrating p .nw.is-spoken {
+	color: #f6cfec;
+}
+@media (prefers-reduced-motion: reduce) {
+	.story-overlay p .nw {
+		transition: none;
+	}
+}
+
+/* the colored spans get a little breathing room inside their fill */
+.story-overlay p .unsure,
+.story-overlay p .no_belief,
+.story-overlay p .belief {
+	padding: 0 2px;
+}
+.story-overlay p .unsure {
+	background: var(--color-unsure);
+}
+.story-overlay p .no_belief {
+	background: var(--color-no-belief);
+}
+.story-overlay p .belief {
+	background: var(--color-belief);
+}
+
+/* mobile: the story text alone steps down; the rest of the ui keeps its size */
+@media (max-width: 600px) {
+	.story-overlay p .hints {
+		font-size: calc(11.9px * var(--text-scale, 1));
+	}
+	.story-overlay p .story-audio {
+		font-size: 1.05em;
+	}
+}

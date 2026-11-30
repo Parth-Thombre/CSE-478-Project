@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<link href="./_app/immutable/entry/start.D_0PN-4D.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/lezviZjE.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CWQ-BRZE.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.BgSiGdv0.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DXb0ZbaM.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CT0T0Gak.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.DuOgFprO.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/3.CsgOw1vM.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DnsWOCDb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DuSCzGJN.js" rel="modulepreload">
+		<!--111nuu7--><meta name="description" content="Thousands of humans around the world wrestling with what comes after it all"/> <meta name="author" content="The Pudding"/> <meta name="news_keywords" content="afterlife, global flourishing study, religion, worldwide beliefs, heaven, hell, agnostic"/> <meta property="og:title" content="Life after death?"/> <meta property="og:site_name" content="The Pudding"/> <meta property="og:url" content="https://pudding.cool/2026/10/lifeafter"/> <meta property="og:description" content="Thousands of humans around the world wrestling with what comes after it all"/> <meta property="og:type" content="article"/> <meta property="og:locale" content="en_US"/> <meta property="og:image" content="https://pudding.cool/2026/10/lifeafter/assets/social-facebook.jpg"/> <meta property="og:image:type" content="image/jpeg"/> <meta property="og:image:width" content="1200"/> <meta property="og:image:height" content="630"/> <meta name="twitter:card" content="summary_large_image"/> <meta name="twitter:site" content="https://pudding.cool"/> <meta name="twitter:creator" content="@puddingviz"/> <meta name="twitter:title" content="Life after death?"/> <meta name="twitter:description" content="Thousands of humans around the world wrestling with what comes after it all"/> <meta name="twitter:image:src" content="https://pudding.cool/2026/10/lifeafter/assets/social-twitter.jpg"/> <meta name="robots" content="max-image-preview:large"/> <link rel="canonical" href="https://pudding.cool/2026/10/lifeafter/"/> <!--[--><link rel="preload" href="https://pudding.cool/assets/fonts/tiempos/TiemposTextWeb-Regular.woff2" as="font" type="font/woff2" crossorigin=""/><link rel="preload" href="https://pudding.cool/assets/fonts/tiempos/TiemposTextWeb-Bold.woff2" as="font" type="font/woff2" crossorigin=""/><link rel="preload" href="https://pudding.cool/assets/fonts/atlas/AtlasGrotesk-Regular-Web.woff2" as="font" type="font/woff2" crossorigin=""/><link rel="preload" href="https://pudding.cool/assets/fonts/atlas/AtlasGrotesk-Bold-Web.woff2" as="font" type="font/woff2" crossorigin=""/><!--]--><!----><title>Life after death?</title>
+		<link href="./_app/immutable/assets/0.DKw-GzYI.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/3.DCLMnjjV.css" rel="stylesheet">
+	<script data-goatcounter="https://thepudding.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+	<!--
+		the first paint, before the bundle runs. the same purple and the same
+		squiggle as the app's load screen, which takes over on mount and
+		removes #preboot. the colours are literals because app.css, where
+		--bg-color lives, hasn't loaded yet
+	-->
+	<style>
+		html, body {
+			background: #0d0815;
+		}
+		#preboot {
+			position: fixed;
+			inset: 0;
+			z-index: 9999;
+			background: #0d0815;
+			pointer-events: none;
+		}
+		#preboot .preboot-label {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			transform: translateX(-50%);
+			margin-top: -38px;
+			font-family: "Atlas Grotesk", -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif;
+			font-size: 0.85rem;
+			letter-spacing: 0.06em;
+			color: rgba(255, 255, 255, 0.65);
+			white-space: nowrap;
+		}
+		#preboot .preboot-line {
+			position: absolute;
+			left: 50%;
+			top: 50%;
+			width: 120px;
+			height: 24px;
+			margin-left: -60px;
+			margin-top: -12px;
+			/* clips the wipes when they sit outside */
+			overflow: hidden;
+		}
+		#preboot .preboot-line svg {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+		}
+		#preboot .preboot-line path {
+			fill: none;
+			stroke: #ff36a8;
+			stroke-width: 1.6;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+		/* the page colour over the line, transformed rather than repainted, so
+		   the compositor keeps it moving while the bundle blocks the thread */
+		#preboot .preboot-wipe {
+			position: absolute;
+			inset: 0;
+			background: #0d0815;
+			will-change: transform;
+		}
+		#preboot .preboot-wipe--draw {
+			animation: preboot-draw 5400ms ease-in-out infinite;
+		}
+		#preboot .preboot-wipe--rub {
+			animation: preboot-rub 5400ms ease-in-out infinite;
+		}
+		@keyframes preboot-draw {
+			0% { transform: translateX(0); }
+			45%, 100% { transform: translateX(100%); }
+		}
+		@keyframes preboot-rub {
+			0%, 55% { transform: translateX(-100%); }
+			100% { transform: translateX(0); }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			#preboot .preboot-wipe--draw { animation: none; transform: translateX(100%); }
+			#preboot .preboot-wipe--rub { animation: none; transform: translateX(-100%); }
+		}
+	</style>
+</head>
+
+<body>
+	<a href="#content" class="skip-to-main">Skip to main content</a>
+	<div id="preboot">
+		<div class="preboot-label">loading…</div>
+		<div class="preboot-line" role="img" aria-label="Loading">
+			<svg viewBox="0 0 120 24">
+				<!-- deliberately uneven; an even sine reads as a progress bar -->
+				<path
+					d="M2 13 C 4 9, 6 17, 9 12 S 11 6, 14 15 S 17 19, 21 10
+					   S 24 2, 29 14 S 36 21, 43 11 S 48 8, 52 13
+					   S 56 22, 61 12 S 64 3, 68 9 S 71 16, 75 11
+					   S 82 1, 88 15 S 93 21, 99 10 S 104 6, 108 14
+					   S 113 18, 118 12"
+				/>
+			</svg>
+			<div class="preboot-wipe preboot-wipe--draw"></div>
+			<div class="preboot-wipe preboot-wipe--rub"></div>
+		</div>
+	</div>
+	<div><!--[--><!--[0--><!--[--><header class="svelte-oiwvqb"></header><!----> <main id="content"><!--[-1--><!--[--><!----> <!--[--><div class="lifedeath-room svelte-1fv6f9y" style="background: var(--bg-color); --click-cursor-url: url(./assets/app/click.svg);"><!--[0--><div class="loading-screen svelte-1fv6f9y" style="--loading-fade-ms: 2600ms; --loading-copy-fade-ms: 450ms; --loading-line-ms: 5400ms; --loading-line-phase: -5768ms"><!--[-1--><!--]--> <div class="loading-label svelte-1fv6f9y">loading…</div> <div class="loading-line svelte-1fv6f9y" role="img" aria-label="Loading people…"><svg class="loading-line-art svelte-1fv6f9y" viewBox="0 0 120 24"><path d="M2 13 C 4 9, 6 17, 9 12 S 11 6, 14 15 S 17 19, 21 10
+						   S 24 2, 29 14 S 36 21, 43 11 S 48 8, 52 13
+						   S 56 22, 61 12 S 64 3, 68 9 S 71 16, 75 11
+						   S 82 1, 88 15 S 93 21, 99 10 S 104 6, 108 14
+						   S 113 18, 118 12" class="svelte-1fv6f9y"></path></svg> <div class="loading-line-wipe loading-line-wipe--draw svelte-1fv6f9y"></div> <div class="loading-line-wipe loading-line-wipe--rub svelte-1fv6f9y"></div></div></div><!--]--> <div class="panel svelte-nzghuw is-hidden" inert=""><!--[0--><div class="loading svelte-nzghuw">Loading people…</div><!--]--></div><!----> <!--[-1--><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--> <canvas class="speed-lines svelte-1fv6f9y"></canvas> <canvas class="minimap-canvas svelte-gvtsny is-hidden" tabindex="-1" role="button" aria-label="Open the overhead map" aria-hidden="true"></canvas><!----> <!--[2--><button class="explore-toggle svelte-1fv6f9y explore-toggle--hidden">Skip to explore</button><!--]--> <div class="mode-veil svelte-1fv6f9y" style="--mode-fade-ms: 260ms"></div> <!--[-1--><!--]--> <div class="sr-only svelte-1fv6f9y" aria-live="polite"></div> <div class="sr-only svelte-1fv6f9y" aria-live="polite"></div> <!--[-1--><!--]--> <div class="light-message svelte-1fv6f9y" role="status"><!--[-1--><!--]--></div>  <audio src="./assets/app/Sunday.mp3" loop="" preload="none" class="svelte-1fv6f9y"></audio> <audio preload="none" class="svelte-1fv6f9y"></audio> <audio src="./assets/app/Monday.mp3" loop="" preload="none" class="svelte-1fv6f9y"></audio> <!--[0--><button class="audio-toggle svelte-1fv6f9y" aria-pressed="false" aria-label="Play music" title="Play music"><svg viewBox="0 0 24 24" aria-hidden="true" class="svelte-1fv6f9y"><path d="M4 9.5h3.2L12 5.4v13.2L7.2 14.5H4z" class="svelte-1fv6f9y"></path><!--[-1--><path class="wave svelte-1fv6f9y" d="M16 9.5l5 5M21 9.5l-5 5"></path><!--]--></svg> <span class="eq svelte-1fv6f9y" aria-hidden="true"><i class="svelte-1fv6f9y"></i><i class="svelte-1fv6f9y"></i><i class="svelte-1fv6f9y"></i><i class="svelte-1fv6f9y"></i></span></button> <button class="audio-toggle info-toggle svelte-1fv6f9y" aria-pressed="false" aria-label="About this piece" title="About this piece"><svg viewBox="0 0 24 24" aria-hidden="true" class="svelte-1fv6f9y"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6" class="svelte-1fv6f9y"></circle><rect x="11.1" y="10.4" width="1.8" height="6" rx="0.9" class="svelte-1fv6f9y"></rect><circle cx="12" cy="7.6" r="1.15" class="svelte-1fv6f9y"></circle></svg> <span class="toggle-word svelte-1fv6f9y" aria-hidden="true">Info</span></button><!--]--> <!--[-1--><!--]--> <!--[-1--><!--]--></div> <div class="shelf svelte-165uvz8" role="dialog" aria-label="About this piece" tabindex="-1" inert=""><button class="detailsClose svelte-165uvz8">Close panel</button> <div class="modalData svelte-165uvz8"><h2 class="waveHed svelte-165uvz8">About this piece</h2> <!--[--><p class="narrative svelte-165uvz8"><!---->This piece was made by <a href="https://alvinschang.com/" target="_blank" rel="noopener noreferrer">Alvin Chang</a> using data from the <a href="https://globalflourishingstudy.com/" target="_blank" rel="noopener noreferrer">Global Flourish Study</a>. The survey data includes nearly 130,000 respondents from 23 countries that completed both waves of the survey in 2022-23 and 2024. The room includes a representative sample of 1,500 respondents. The broad historical and cohort findings are from the <a href="https://www.worldvaluessurvey.org/WVSNewsShow.jsp?ID=442" target="_blank" rel="noopener noreferrer">Integrated Values Surveys</a>, which combines the World Values Survey and the European Values Study. Percentages are included in the charts, but what drives the findings and the overarching story is the broad comparisons and the direction of change.<!----></p><p class="narrative svelte-165uvz8"><!---->One thing that isn’t included in this piece is that the worldwide belief and religiosity numbers have stayed relatively steady. Researchers Pippa Norris and Ronald Inglehart have <a href="https://www.cambridge.org/core/books/sacred-and-secular/5CE209CE245D444D40BB44D0DDD78F43" target="_blank" rel="noopener noreferrer">found</a> that this is because of two phenomena that cut against each other: One is that people in wealthier countries faced a decreasing amount of existential threats—and,  in turn, religiosity and fertility rates dropped. The other is that people in poorer countries still face existential threats, and religion continues to provide security and predictability; fertility rates in those countries have stayed high. As a result, belief has stayed steady worldwide, even though belief within countries has changed rapidly.<!----></p><p class="narrative svelte-165uvz8"><!---->The two songs are original compositions, named “Sunday” and “Monday,” created in Ableton Live.<!----></p><p class="narrative svelte-165uvz8"><!---->To read more about how this piece was made and to keep up with Alvin’s work, subscribe to <a href="https://buttondown.com/charthead/" target="_blank" rel="noopener noreferrer">this newsletter</a>.<!----></p><!--]--></div> <div class="fixed_spacer svelte-165uvz8"></div></div><!----> <div class="shelf svelte-1p42i08" role="dialog" aria-label="Respondent details" tabindex="-1" inert=""><button class="detailsClose svelte-1p42i08">Close panel</button> <div class="modalData svelte-1p42i08"><!--[-1--><!--]--></div> <div class="fixed_spacer svelte-1p42i08"></div></div><!----><!--]--><!----><!--]--><!--]--><!----></main><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1tr4gza = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/lifeafter"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.D_0PN-4D.js"),
+						import("./_app/immutable/entry/app.BgSiGdv0.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 3],
+							data: [null,{type:"data",data:{},uses:{}}],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+</body>
+
+</html>

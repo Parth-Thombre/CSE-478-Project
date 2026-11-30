@@ -4,13 +4,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5f2ea"><meta name="description" content="Take a seat on the internet’s jury. An interactive data story about everyday conflict, collective judgment, and the stories we tell.">
 <title>The Moral Courtroom — The Anatomy of Everyday Guilt</title>
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
-<script src="vendor/d3.min.js" defer></script><script src="vendor/d3-sankey.min.js" defer></script><script src="app.js" defer></script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="experience/journey.css">
+<script src="vendor/d3.min.js" defer></script><script src="vendor/d3-sankey.min.js" defer></script><script src="app.js" defer></script><script src="experience/journey.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to the story</a>
-<header class="site-header"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">⚖</span> THE MORAL COURTROOM</a><nav aria-label="Main navigation"><a href="#jury">Take a seat</a><a href="#evidence">The evidence</a><a href="#explore">Explore</a><button class="text-button" data-open-method>About & data <span aria-hidden="true">↗</span></button></nav><div class="reading-progress" aria-hidden="true"></div></header>
+<a class="skip-link" href="#journey">Skip to the story</a>
+
 <main id="main">
+<section id="journey" aria-label="An interactive journey through the moral courtroom" tabindex="0">
+<canvas id="world" aria-label="Interactive 3D courtroom. Use the case buttons to open a case, and chapter buttons to move through the story."></canvas>
+<div class="world-vignette" aria-hidden="true"></div>
+<div class="world-top"><span class="world-brand">THE MORAL COURTROOM <small>AN INTERNET JURY, IN MINIATURE</small></span><div><button id="view-mode" aria-pressed="false">↗ Aerial view</button><a href="#explore">Evidence room ↗</a><button data-open-method>Info</button></div></div>
+<div class="world-chapters" aria-label="Journey chapters"></div>
+<div class="world-stat"><strong id="world-number">270,441</strong><span id="world-unit">STORIES. FOUR POSSIBLE VERDICTS.</span></div>
+<div id="world-labels" aria-hidden="true"></div>
+<div id="person-peek" hidden></div>
+<aside class="world-map"><span>YOU ARE HERE</span><svg id="mini-room" viewBox="0 0 180 110" role="img" aria-label="Courtroom overview"></svg><span>DRAG THE ROOM TO LOOK AROUND</span></aside>
+<article class="narrator"><span id="beat-kicker">PROLOGUE / THE COURT OF PUBLIC OPINION</span><h1 id="beat-title">Everyone has a story.<br><em>Everyone’s a judge.</em></h1><p id="beat-copy">Behind every verdict is a person asking strangers: was I wrong? Enter a courtroom built from 270,441 real posts. Your seat is waiting.</p><div id="beat-interaction"></div><div id="beat-chart"></div><p id="beat-note"></p></article>
+<div class="world-bottom"><button id="beat-back" aria-label="Previous chapter">←</button><div><span id="beat-count">01 / 08</span><span id="world-hint">SCROLL, OR USE THE ARROWS TO BEGIN</span></div><button id="beat-next">Enter the courtroom →</button></div>
+<p id="world-status" class="sr-only" aria-live="polite"></p>
+</section>
+<header class="site-header"><a class="brand" href="#"><span class="brand-mark" aria-hidden="true">⚖</span> THE MORAL COURTROOM</a><nav aria-label="Main navigation"><a href="#jury">Take a seat</a><a href="#evidence">The evidence</a><a href="#explore">Explore</a><button class="text-button" data-open-method>About & data <span aria-hidden="true">↗</span></button></nav><div class="reading-progress" aria-hidden="true"></div></header>
 <section class="hero" aria-labelledby="hero-title">
 <div class="hero-topline"><span class="eyebrow"><span class="status-dot"></span> A VISUAL ESSAY ON CROWDSOURCED ETHICS</span><span class="edition">CSE 478 · FALL 2026</span></div>
 <div class="hero-main"><div class="hero-copy"><div class="tiny-label">THE INTERNET IS NOW IN SESSION.</div><h1 id="hero-title">Everyone has<br> a story.<br> <em>Everyone’s<br> a judge.</em></h1><p>A roommate. A wedding. A line crossed.<br> Every day, strangers ask the internet who’s in the wrong. What happens when we look at their judgments together?</p><a href="#jury" class="primary-link">Take your seat on the jury <span aria-hidden="true">↗</span></a><div class="hero-footnote"><span class="short-line"></span> A story about everyday guilt. And the rest of us.</div></div>

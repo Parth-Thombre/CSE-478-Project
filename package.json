@@ -6,7 +6,7 @@
   "scripts": {
     "start": "python3 -m http.server 8000",
     "test": "playwright test",
-    "check": "node --check app.js && python3 scripts/validate_data.py"
+    "check": "node --check app.js && node --check experience/journey.js && python3 scripts/validate_data.py"
   },
   "devDependencies": {"@playwright/test": "^1.56.1"}
 }
