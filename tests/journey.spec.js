@@ -1,0 +1,33 @@
+const {test,expect}=require('@playwright/test');
+test.use({launchOptions:{executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}});
+test('3D journey connects real cases, verdicts, population changes and filters',async({page})=>{
+ const errors=[],broken=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)broken.push(r.url())});
+ await page.goto('/');await expect(page.locator('#journey')).toHaveAttribute('data-rendered','true');
+ const data=await page.evaluate(()=>fetch('data/aita.json').then(r=>r.json()));
+ await page.locator('#beat-next').click();await expect(page.locator('#journey')).toHaveAttribute('data-layout','case');
+ await expect(page.locator('#beat-copy')).toHaveText(data.cases[1].text);
+ await page.locator('[data-world-vote="YTA"]').click();await expect(page.locator('#journey')).toHaveAttribute('data-chapter','2');
+ await expect(page.locator('.world-verdict')).toContainText('YTA');await expect(page.locator('.world-verdict')).toContainText('NTA');
+ await page.locator('#world-another').click();await expect(page.locator('#beat-copy')).toHaveText(data.cases[2].text);
+ await page.locator('[data-world-vote="YTA"]').click();await expect(page.locator('.world-verdict')).toContainText('2 cases judged');
+ await page.locator('[data-beat="3"]').click();await expect(page.locator('#beat-chart svg')).toHaveAttribute('aria-label',/NTA: 202879 posts/);
+ await page.locator('#view-mode').click();await expect(page.locator('#view-mode')).toHaveAttribute('aria-pressed','true');await expect(page.locator('#journey')).toHaveAttribute('data-view','aerial');await page.locator('#view-mode').click();await expect(page.locator('#journey')).toHaveAttribute('data-view','walk');
+ await page.locator('[data-beat="4"]').click();await page.locator('#world-age').fill('26');await expect(page.locator('#world-age-value')).toHaveText('26');
+ await expect(page.locator('#beat-note')).toContainText('real records');
+ await page.locator('[data-beat="5"]').click();await page.locator('#world-topic').selectOption('Roommates');
+ await expect(page.locator('#beat-chart svg')).toHaveAttribute('aria-label',/NTA: 7917 posts/);
+ await page.locator('[data-beat="6"]').click();await page.locator('#world-age').fill('13');
+ const expected=Object.values(data.ageTopics.Roommates['13']||{}).reduce((a,b)=>a+b,0);
+ await expect(page.locator('#world-number')).toHaveText(expected.toLocaleString('en-US'));
+ await page.locator('#journey').focus();await page.keyboard.press('ArrowRight');await expect(page.locator('#journey')).toHaveAttribute('data-chapter','7');
+ await page.locator('#beat-next').click();await expect(page.locator('#journey')).toHaveAttribute('data-chapter','0');
+ await page.locator('#journey [data-open-method]').click();await expect(page.locator('#method-dialog')).toBeVisible();await page.keyboard.press('Escape');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBeTruthy();expect(errors).toEqual([]);expect(broken).toEqual([]);
+});
+test('reduced motion and missing WebGL keep the full story usable',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.addInitScript(()=>{const orig=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type==='webgl'?null:orig.call(this,type,...args)}});
+ await page.goto('/');await expect(page.locator('#journey')).toHaveAttribute('data-fallback','true');
+ await page.locator('#beat-next').click();await page.locator('[data-world-vote="NTA"]').click();await expect(page.locator('.world-verdict')).toContainText('ARCHIVE');
+ await page.locator('[data-beat="6"]').click();await page.locator('#world-topic').selectOption('Money');await expect(page.locator('#beat-chart svg')).toBeVisible();
+});

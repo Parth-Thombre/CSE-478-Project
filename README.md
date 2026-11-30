@@ -16,11 +16,22 @@ Use a local server; opening `index.html` directly as a `file://` URL prevents br
 
 ## Experience
 
-1. **Judge:** read a real archived post and choose one of four verdicts. The Moral Fulcrum compares your separate reader token with the recorded verdict. Choices stay in memory and disappear on reload.
-2. **Follow:** scrolling moves the evidence canvas through a proportional verdict crowd, an extracted-age dot distribution, and a topic-to-verdict Sankey diagram. Previous/Next buttons provide the same sequence.
-3. **Explore:** linked topic controls, normalized verdict bars, an age-by-topic blame heatmap, word association dots, and a score histogram. Each tab includes a data table and CSV export. Language statistics describe the full archive; topic controls are hidden in that view.
+The opening is now an eight-chapter, full-screen 3D journey, followed by the original D3 evidence library. The room persists as the camera flies between views and the figures move into new arrangements.
 
-The original SVG crowd illustration is decorative. The statistical crowd uses proportional marks; the age plot uses a reproducible sample. Aggregate views use complete retained counts.
+- Enter the courtroom; open one of six attributed real cases, choose a verdict, and compare it with the archive. A 3D categorical balance accompanies the reveal. Case choices and agreement counts last until reload.
+- Follow the proportional crowd into verdict groups, then explicitly switch to a real extracted-age sample. Age and topic filters update the room and exact aggregate statistics together.
+- Drag the room to orbit; use **Aerial view** to fly overhead. Buttons, chapter navigation, scrolling over the scene, and Left/Right arrows advance the narrative. Focus the scene and use W/S or Up/Down to move closer/farther, A/D to turn. Scroll remains native over text and at the journey's endpoints.
+- Continue into the evidence library for a proportional dot plot, age distribution, topic-to-verdict Sankey, normalized bars, age × topic heatmap, vocabulary lollipop chart, score histogram, accessible tables, and CSV exports.
+
+The 3D scene is original, lightweight WebGL with instanced geometry; D3 supplies aggregation, scales, and the supporting charts. All runtime files remain local, with no build step or runtime network dependencies. On browsers without WebGL instancing, a D3 crowd fallback retains the full chapter sequence, voting, filters and evidence links. Reduced-motion mode switches layouts immediately.
+
+### Reference source
+
+The complete GitHub source archive is retained separately in `references/lifeafter/`, including its original license. The user-provided copy also exists at `../lifeafter-main/`. See `references/README.md` for the source modules studied and the implementation mapping. The adapted experience is in `experience/journey.js` and `experience/journey.css`; it does not execute the reference app, load its survey data, analytics, branding, fonts, music, or models.
+
+### Reading the 3D figures
+
+The opening room is illustrative. The verdict and topic scenes use 400 proportional units, allocated by largest remainder; exact statistics come from aggregate counts, not rounded figure counts. The age scenes deliberately switch population: they show every fourth record from the existing seeded 1,600-record age reservoir (400 real sampled posts). Filters hide sampled figures while headline counts use all matching age aggregates. Positions along the age axis encode age; depth is nonsemantic spacing. Neither crowd is a count of jurors. Labels never imply vote margins or causal effects.
 
 ## Data and reproducibility
 
@@ -81,6 +92,6 @@ The Canvas report should be about 2–4 pages and include the title and names, i
 
 ## Credits
 
-Narrative references: [The Story of Wagyu](https://y0uk1.github.io/PacificVis2025/) and [The Pudding — Life after death?](https://pudding.cool/2026/10/lifeafter/). The design and SVG courtroom illustration in this repository are original.
+Narrative references: [The Story of Wagyu](https://y0uk1.github.io/PacificVis2025/) and [The Pudding — Life after death?](https://pudding.cool/2026/10/lifeafter/). The adapted courtroom design, WebGL renderer, procedural characters, and SVG illustration are original. The persistent-room, camera-view, nearby-inspection and story-beat architecture is inspired by Life After; see the reference notes.
 
 D3 v7 and d3-sankey: ISC/BSD licenses included in `vendor/`. Playfair Display and DM Sans: SIL Open Font Licenses included in `assets/`. Original public post excerpts are attributed to their source; no ownership of source posts is claimed.
